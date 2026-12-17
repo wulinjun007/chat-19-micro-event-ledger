@@ -1,0 +1,26 @@
+{
+ "pretix_event": "6人手作工坊（试跑）",
+ "order_total": "128.00",
+ "results": [
+  {
+   "keep_percentage": 0,
+   "user_cancel_fee": "0.00",
+   "refund": "128.00"
+  },
+  {
+   "keep_percentage": 20,
+   "user_cancel_fee": "25.60",
+   "refund": "102.40"
+  },
+  {
+   "keep_percentage": 50,
+   "user_cancel_fee": "64.00",
+   "refund": "64.00"
+  },
+  {
+   "keep_percentage": 100,
+   "user_cancel_fee": "128.00",
+   "refund": "0.00"
+  }
+ ]
+}

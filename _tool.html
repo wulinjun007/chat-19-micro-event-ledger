@@ -1,0 +1,122 @@
+<div class="tool" id="tool-root">
+<p class="src">默认数字来自对话（来源：用户 Grok 对话，未独立核验），价格、比例、阈值都是建议值，改成你自己的报价再看结果。数据只存在你这台浏览器里。</p>
+<div class="tabs" role="tablist" aria-label="账本功能">
+<button role="tab" id="t-one" aria-controls="p-one" aria-selected="true" data-pane="p-one"><span class="no">No.1</span>单场账本</button>
+<button role="tab" id="t-fun" aria-controls="p-fun" aria-selected="false" data-pane="p-fun" tabindex="-1"><span class="no">No.2</span>报名到场</button>
+<button role="tab" id="t-rep" aria-controls="p-rep" aria-selected="false" data-pane="p-rep" tabindex="-1"><span class="no">No.3</span>复购模拟</button>
+<button role="tab" id="t-log" aria-controls="p-log" aria-selected="false" data-pane="p-log" tabindex="-1"><span class="no">No.4</span>实绩复盘</button>
+<button role="tab" id="t-cap" aria-controls="p-cap" aria-selected="false" data-pane="p-cap" tabindex="-1"><span class="no">No.5</span>会后小结</button>
+<button role="tab" id="t-aud" aria-controls="p-aud" aria-selected="false" data-pane="p-aud" tabindex="-1"><span class="no">No.6</span>对话自检</button>
+</div>
+
+<section class="pane on" id="p-one" role="tabpanel" aria-labelledby="t-one">
+<div class="grid2">
+<div class="stub">
+<div class="row3 two">
+<label>规模<select id="o-scale"><option value="6">6 人</option><option value="12">12 人</option><option value="20">20 人</option></select></label>
+<label>方案<select id="o-plan"><option value="craft">手作体验工坊</option><option value="salon">技能/主题沙龙</option><option value="social">轻社交体验局</option></select></label>
+</div>
+<div class="seg" role="group" aria-label="成本档位"><span>成本取对话区间的</span><button type="button" data-lv="low">低端</button><button type="button" data-lv="mid" class="on">中间</button><button type="button" data-lv="high">高端</button></div>
+<div class="row3">
+<label>人均价（元）<input id="o-price" type="number" min="0" step="1"></label>
+<label>实到付费人数<input id="o-heads" type="number" min="0" step="1"></label>
+<label>组织时长（小时）<input id="o-hours" type="number" min="0" step="0.5"></label>
+</div>
+<div class="row3">
+<label>场地（元）<input id="o-venue" type="number" min="0" step="10"></label>
+<label>材料（元）<input id="o-material" type="number" min="0" step="10"></label>
+<label>人员（元）<input id="o-staff" type="number" min="0" step="10"></label>
+</div>
+<div class="row3">
+<label class="chk"><input id="o-weekend" type="checkbox"> 周末场</label>
+<label>周末场地上浮 %<input id="o-up" type="number" min="0" max="100" step="1" value="20"></label>
+<label>你的时薪（元，0 = 不计）<input id="o-rate" type="number" min="0" step="10" value="0"></label>
+</div>
+<p class="hint" id="o-plannote"></p>
+</div>
+<div class="ticket" id="o-out" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="pane" id="p-fun" role="tabpanel" aria-labelledby="t-fun" hidden>
+<div class="grid2">
+<div class="stub">
+<div class="row3">
+<label>曝光人数<input id="f-exp" type="number" min="0" step="10" value="200"></label>
+<label>报名率 %（对话：5–15）<input id="f-sig" type="number" min="0" max="100" step="0.5" value="8"></label>
+<label>名额<select id="f-cap"><option>6</option><option selected>12</option><option>20</option></select></label>
+</div>
+<div class="row3">
+<label>到场率 %（目标 ≥70）<input id="f-att" type="number" min="0" max="100" step="1" value="70"></label>
+<label>人均价（元）<input id="f-price" type="number" min="0" step="1" value="98"></label>
+<label>收款方式<select id="f-mode"><option value="deposit">定金</option><option value="full">全款</option></select></label>
+</div>
+<div class="row3">
+<label>定金 %（对话：30–50）<input id="f-dep" type="number" min="0" max="100" step="5" value="40"></label>
+<label>3–7 天退款 %（对话：50–80）<input id="f-part" type="number" min="0" max="100" step="5" value="65"></label>
+<span></span>
+</div>
+<fieldset><legend>没到场的人，是什么时候退出的（%）</legend>
+<div class="row3">
+<label>≥7 天前<input id="f-early" type="number" min="0" max="100" step="5" value="30"></label>
+<label>3–7 天前<input id="f-mid" type="number" min="0" max="100" step="5" value="30"></label>
+<label>&lt;3 天或爽约<input id="f-late" type="number" min="0" max="100" step="5" value="40"></label>
+</div></fieldset>
+</div>
+<div class="ticket" id="f-out" aria-live="polite"></div>
+</div>
+<div class="stub mini"><h4>单人退款计算</h4>
+<div class="row3"><label>报名费（元）<input id="r-fee" type="number" min="0" value="128"></label><label>距活动天数<input id="r-days" type="number" min="0" value="5"></label><span class="tag" id="r-out" aria-live="polite"></span></div>
+</div>
+</section>
+
+<section class="pane" id="p-rep" role="tabpanel" aria-labelledby="t-rep" hidden>
+<div class="row6 stub">
+<label>场次<input id="s-n" type="number" min="1" max="24" value="6"></label>
+<label>名额<input id="s-cap" type="number" min="1" value="12"></label>
+<label>每场新客<input id="s-new" type="number" min="0" value="8"></label>
+<label>复购率 %（对话：30–50）<input id="s-rep" type="number" min="0" max="100" value="30"></label>
+<label>人均价<input id="s-price" type="number" min="0" value="98"></label>
+<label>老客折扣 %（对话：第 2 场 9 折）<input id="s-disc" type="number" min="0" max="100" value="90"></label>
+<label>每场固定成本<input id="s-fixed" type="number" min="0" value="1000"></label>
+</div>
+<div id="s-out" aria-live="polite"></div>
+</section>
+
+<section class="pane" id="p-log" role="tabpanel" aria-labelledby="t-log" hidden>
+<p class="hint">办完一场记一行。满 3 场同主题后给出「保留 / 观察 / 淘汰」建议（对话：每 3–4 场复盘一次）。这里不放任何示例数据。</p>
+<form id="l-form" class="row6 stub">
+<label>日期<input name="date" type="date" required></label>
+<label>主题<input name="theme" required placeholder="如：漆扇入门"></label>
+<label>规模<select name="scale"><option>6</option><option>12</option><option>20</option></select></label>
+<label>曝光<input name="exposure" type="number" min="0" placeholder="可不填"></label>
+<label>报名<input name="signups" type="number" min="0" required></label>
+<label>到场<input name="attended" type="number" min="0" required></label>
+<label>其中老客<input name="returning" type="number" min="0" value="0"></label>
+<label>实收（元）<input name="income" type="number" min="0" required></label>
+<label>成本（元）<input name="cost" type="number" min="0" required></label>
+<button class="btn" type="submit">记一场</button>
+</form>
+<div id="l-out" aria-live="polite"></div>
+<div class="bar"><button class="btn ghost" id="l-csv" type="button">导出 CSV</button><label class="btn ghost file">导入 CSV<input id="l-imp" type="file" accept=".csv,text/csv"></label><button class="btn ghost" id="l-clear" type="button">清空</button></div>
+</section>
+
+<section class="pane" id="p-cap" role="tabpanel" aria-labelledby="t-cap" hidden>
+<div class="grid2">
+<div class="stub">
+<label>活动名<input id="c-title" placeholder="如：第 3 期 HMI 交互沙龙"></label>
+<label>聊了什么<input id="c-talk" maxlength="60"></label>
+<label>带走什么<input id="c-take" maxlength="60"></label>
+<label>下次时间<input id="c-next" maxlength="40"></label>
+<label>报名链接（可不填）<input id="c-link"></label>
+</div>
+<div class="ticket"><textarea id="c-out" rows="8" readonly aria-label="小结文本"></textarea><p class="hint" id="c-meta"></p><button class="btn" id="c-copy" type="button">复制</button></div>
+</div>
+</section>
+
+<section class="pane" id="p-aud" role="tabpanel" aria-labelledby="t-aud" hidden>
+<p class="hint">用对话自己的数字互相核对。「核对一致」说明内部算得通，不代表数字是真的。</p>
+<ol id="a-out" class="audit"></ol>
+<h4>对话里没有出处的效果说法</h4><ul id="a-claims"></ul>
+</section>
+</div>
