@@ -173,7 +173,35 @@ export PRETIX_CONFIG_FILE=$PWD/pretix.cfg
 <div class=tw><table><tr><td>3</td><td>单场账本里的「城市」下拉框选成都或重庆，数字完全不变，只改了票号文字——是个摆设（对话没给两城分开的数字）</td><td>删掉城市下拉框，票号写明「成都/重庆同一组默认值」，方案说明里保留对话原话</td><td>读代码确认没有任何输入是摆设；UI 测试 26/26</td></tr></table></div>
 <div class=tw><table><tr><td>4</td><td>填了时薪 60 元后结余变成 −257 元，红章却还盖「薄」（截图 02）：章只看账面结余，不看时间成本</td><td>有时薪时章按「扣掉时间后的结余」判断，并加悬停说明</td><td>新增断言「填时薪后章随之变『亏』」PASS</td></tr></table></div>
 <div class=tw><table><tr><td>5</td><td>手机上结果票根排在表单下面，要滑 8 屏才看到结果；表单一行一个输入（截图 04）；改完后红章又压住票号文字</td><td>860px 以下结果票根排到表单上面，480px 以下表单两列，票号右侧给红章留出 72px</td><td>截图 04-mobile-tool 结果在首屏，章与文字不重叠</td></tr></table></div></section>
-<section id="verify" class="sec"><header class="sh"><span class="sn">10</span><h2>验证</h2></header><p>（部署后填写）</p></section></main>
+<section id="verify" class="sec"><header class="sh"><span class="sn">10</span><h2>验证</h2></header><p>验证时间：2026-12-17 16:03（上海时间）</p>
+<h3>自动化测试</h3>
+<div class=tw><table><tr><td>测试</td><td>结果</td></tr></table></div>
+<div class=tw><table><tr><td>核心计算 <code>node tests/core.test.js</code></td><td>17/17 通过</td></tr></table></div>
+<div class=tw><table><tr><td>界面 <code>node tests/ui.mjs</code>（本地 127.0.0.1）</td><td>26/26 通过</td></tr></table></div>
+<div class=tw><table><tr><td>界面 <code>node tests/ui.mjs</code>（线上 GitHub Pages）</td><td>26/26 通过</td></tr></table></div>
+<p>界面测试覆盖：两张 AI 图加载、10 个章节、单场账本（低/中/高档、改价、周末、时薪、红章）、报名到场（漏斗、退出时点校验、单人退款三档、全款禁用定金）、复购模拟、实绩复盘（记 3 场出结论、刷新保留、CSV 下载、删除）、会后小结、对话自检、标签键盘切换、axe WCAG A/AA 0 违规、390px 无横向溢出、无脚本报错。</p>
+<h3>Top 3 试跑</h3>
+<div class=tw><table><tr><td>仓库</td><td>结果</td><td>证据</td></tr></table></div>
+<div class=tw><table><tr><td>pretix/pretix</td><td>实测通过</td><td>trials/t1_result.json：128 元订单留存 0/20/50/100% → 退 128/102.40/64/0 元；migrate 与 check 日志在 trials/out/</td></tr></table></div>
+<div class=tw><table><tr><td>HiEventsDev/Hi.Events</td><td>实测受限</td><td>本机无 Docker</td></tr></table></div>
+<div class=tw><table><tr><td>formbricks/formbricks</td><td>实测受限</td><td>本机无 Docker</td></tr></table></div>
+<h3>线上 HEAD 检查</h3>
+<div class=tw><table><tr><td>路径</td><td>状态</td></tr></table></div>
+<div class=tw><table><tr><td>/</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>report.md</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>app.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>lib/core.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>data/seed.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>assets/img-data.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>media/branches.svg</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>media/repos/01.svg</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>.nojekyll</td><td>200</td></tr></table></div>
+<h3>部署说明</h3>
+<ul>
+<li>GitHub Pages 只从 gh-pages 分支托管，没有使用 Actions；根目录有 .nojekyll。</li>
+<li>首次部署提交：1d81163（main 与 gh-pages 同一提交）。本页是第二次推送，加入了本验证结果。</li>
+<li>对话里的数字没有独立核验；价格、比例、阈值均为建议值。</li>
+</ul></section></main>
 <footer>对话 19 · 小型活动经营账本 · 代码 MIT · <a href="report.md">report.md</a> · <a href="https://github.com/wulinjun007/chat-19-micro-event-ledger">GitHub</a></footer>
 <script src="assets/img-data.js"></script><script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=(window.IMG||{})[i.dataset.img];if(s)i.src=s;});</script>
 <script src="data/seed.js"></script><script src="lib/core.js"></script><script src="app.js"></script>
